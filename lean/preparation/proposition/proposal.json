@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does every natural $N\\ge 2$ and every such $p$ satisfy",
+      "id": "qubit-domain",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n → ∀ p : (Fin n → Bool) → ℝ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $N\\ge 2$ be a natural number. A state diagonal in the computational basis of $N$ qubits has the form $\\rho=\\operatorname{diag}(p)$, where $p\\colon\\{0,1\\}^N\\to\\mathbb{R}$ satisfies $p(x)\\ge 0$ for all $x$ and $\\sum_x p(x)=1$.",
+      "id": "probability-hypotheses",
+      "lean_fragment": "((∀ x, 0 ≤ p x) ∧ ∑ x, p x = 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a joint probability table $p$ on $\\{0,1\\}^N$, define its one-coordinate marginals and their product by\n$$m_i(b)=\\sum_{y:\\,y_i=b}p(y),\\qquad q(x)=\\prod_{i=1}^N m_i(x_i).$$",
+      "id": "reduction-product",
+      "lean_fragment": "Matrix.diagonal (fun x => ∏ i, FunOnFinite.map (fun y => y i) p (x i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On these diagonal states, the raw correlance in Eqs. (10)–(11) is\n$$R_N(p)=\\operatorname{tr}\\!\\left[(\\operatorname{diag}(p)-\\operatorname{diag}(q))^2\\right]=\\sum_{x\\in\\{0,1\\}^N}(p(x)-q(x))^2.$$",
+      "id": "raw-correlance",
+      "lean_fragment": "Matrix.trace ((Matrix.diagonal p -\n    Matrix.diagonal (fun x => ∏ i, FunOnFinite.map (fun y => y i) p (x i))) ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every natural $N\\ge 2$ and every such $p$ satisfy\n$$R_N(p)\\le \\frac12-\\frac{1}{2^N}\\,?$$\nThe equal mixture of the all-zero and all-one basis states attains the right-hand side, as calculated in Appendix L, Eq. (L9). The proposed upper bound therefore asks whether this mixture maximizes raw correlance among diagonal $N$-qubit states for every $N\\ge 2$.",
+      "id": "proposed-upper-bound",
+      "lean_fragment": "hedemannRawDiagonalCorrelance p ≤ 1 / 2 - 1 / 2 ^ n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-381555d8caf90821e58bfc600f4782213d0d6cbb",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the proposed bound on every diagonal qubit state as a universal inequality over joint probability tables. The endpoint mixture attains the right-hand side by Eq. (L9).",
+      "credit": "Samuel R. Hedemann proposed the normalization and evaluated the balanced endpoint state in arXiv:2001.03453v2. The fixed TrureTuring declaration refutes the qubit bound using a seven-qubit diagonal state.",
+      "motivation": "The maximum raw correlance among diagonal states gives the normalization in Eq. (15) and is the threshold for strong discordance in Eq. (33).",
+      "statement": "For a joint probability table $p$ on $\\{0,1\\}^N$, define its one-coordinate marginals and their product by\n$$m_i(b)=\\sum_{y:\\,y_i=b}p(y),\\qquad q(x)=\\prod_{i=1}^N m_i(x_i).$$\nOn these diagonal states, the raw correlance in Eqs. (10)–(11) is\n$$R_N(p)=\\operatorname{tr}\\!\\left[(\\operatorname{diag}(p)-\\operatorname{diag}(q))^2\\right]=\\sum_{x\\in\\{0,1\\}^N}(p(x)-q(x))^2.$$\nDoes every natural $N\\ge 2$ and every such $p$ satisfy\n$$R_N(p)\\le \\frac12-\\frac{1}{2^N}\\,?$$\nThe equal mixture of the all-zero and all-one basis states attains the right-hand side, as calculated in Appendix L, Eq. (L9). The proposed upper bound therefore asks whether this mixture maximizes raw correlance among diagonal $N$-qubit states for every $N\\ge 2$.",
+      "title": "Hedemann’s diagonal correlance normalization for qubit systems"
+    },
+    "zh": {
+      "contribution": "把全量子比特系统的猜想写成关于联合概率表的全称上界。式 (L9) 中的等权端点混合达到右侧。",
+      "credit": "Samuel R. Hedemann 在 arXiv:2001.03453v2 提出该归一化并算出等权端点态的取值。TrureTuring 的固定声明用七量子比特对角态否证全量子比特上界。",
+      "motivation": "对角态上未归一化相关度的最大值决定式 (15) 的归一化因子，也是式 (33) 中强 discordance 的阈值。",
+      "statement": "对 $\\{0,1\\}^N$ 上的联合概率表 $p$，定义各坐标的边缘分布及其乘积\n$$m_i(b)=\\sum_{y:\\,y_i=b}p(y),\\qquad q(x)=\\prod_{i=1}^N m_i(x_i).$$\n在这些对角态上，式 (10)–(11) 给出的未归一化相关度为\n$$R_N(p)=\\operatorname{tr}\\!\\left[(\\operatorname{diag}(p)-\\operatorname{diag}(q))^2\\right]=\\sum_{x\\in\\{0,1\\}^N}(p(x)-q(x))^2.$$\n是否对每个自然数 $N\\ge 2$ 及每个这样的 $p$ 都有\n$$R_N(p)\\le \\frac12-\\frac{1}{2^N}\\,?$$\n附录 L 的式 (L9) 算出全零与全一基态的等权混合达到右侧。因此，这个上界等价于问该混合是否在每个 $N\\ge 2$ 时都能使所有 $N$ 量子比特对角态中的未归一化相关度达到最大。",
+      "title": "Hedemann 的对角相关度归一化问题（全量子比特情形）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-181901-F0A2-HedemannQubitDiagonalCorrelance",
+  "review_scope": {
+    "boundary_cases": "The quantifier includes N = 2 and admits point masses and zero entries. The expected extremizer itself has zero entries away from the endpoints.",
+    "correspondence": {
+      "conclusion": "The raw correlance of each such table is at most one half minus two to the power negative N. Because Eq. (L9) gives equality at the balanced endpoint mixture, this universal bound is equivalent to maximality of that candidate in the qubit domain.",
+      "correspondence": "Fin n → Bool indexes the tensor-product computational basis. FunOnFinite.map sums the coordinate fibers, the product gives the diagonal of the tensor product, and the trace of the squared diagonal difference sums the squares of those entries.",
+      "definitions": "Section I.B, p. 2, Eqs. (10)–(11) and Appendix A, p. 19 define the trace of the squared difference and the product of single-mode reductions. On the computational basis, these reductions have diagonal entries given by fiber sums.",
+      "hypotheses": "Let N be a natural number at least two and let p be a real table on N-bit strings. The density matrix conditions give entrywise nonnegativity and total mass one.",
+      "reviewer": "site-review-TArR_LE16ojxV89dUpcxWDEPBDzq6fmxt5EYAiM-CcM",
+      "scope": "The registered proposition is the all-qubit consequence of the paper’s discrete multipartite assertion. It covers every computational-basis diagonal state of every size N at least two.",
+      "source_statement": "Section II.C, p. 3, Eqs. (16)–(18) proposes a diagonal maximum and gives the balanced endpoint state and its value. Appendix L, p. 30, Step 9 records the proof gap."
+    },
+    "dependencies": "The frozen file imports Mathlib for finite sums and products, real numbers, the fiber sum and the diagonal matrix trace. Equation (L9) gives the candidate value used in the source correspondence.",
+    "domains": "Natural mode counts, Boolean-valued strings indexed by Fin n, and real-valued probability tables encode exactly the fixed qubit domain.",
+    "nonvacuity": "For each admissible N the point mass at the all-zero string is a probability table. The balanced endpoint mixture is another admissible table and attains the proposed value.",
+    "preparer": "site-publication-381555d8caf90821e58bfc600f4782213d0d6cbb",
+    "reviewer": "site-review-TArR_LE16ojxV89dUpcxWDEPBDzq6fmxt5EYAiM-CcM",
+    "source_sha256": "30870e0a695983f9c3e2a5d7c80702cf2fcfbfa562d167183d96f013c02ddb25",
+    "target_digest": "514c52f15ac0d8a44caba9653dddff8ebd4329277dcff0c36370483bd0a6d9ba"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Samuel R. Hedemann"
+    ],
+    "locator": "arXiv:2001.03453v2, § II.C, p. 3, Eqs. (16)–(18), restricted to all-qubit systems with at least two modes. Appendix L, Step 9, p. 30, records the proof gap.",
+    "path": "README.md",
+    "prior_credit": "Hedemann proposed the normalization and evaluated the balanced endpoint state in Eq. (L9). The cited TrureTuring theorem refutes the universal bound in the all-qubit case using a diagonal state on seven qubits.",
+    "revision": "381555d8caf90821e58bfc600f4782213d0d6cbb",
+    "sha256": "30870e0a695983f9c3e2a5d7c80702cf2fcfbfa562d167183d96f013c02ddb25"
+  },
+  "source_digest": "30870e0a695983f9c3e2a5d7c80702cf2fcfbfa562d167183d96f013c02ddb25",
+  "sources": {
+    "README.md": {
+      "sha256": "30870e0a695983f9c3e2a5d7c80702cf2fcfbfa562d167183d96f013c02ddb25"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- Raw correlance of a computational-basis diagonal state on n qubits. -/\nnoncomputable def hedemannRawDiagonalCorrelance {n : ℕ} (p : (Fin n → Bool) → ℝ) : ℝ :=\n  Matrix.trace ((Matrix.diagonal p -\n    Matrix.diagonal (fun x => ∏ i, FunOnFinite.map (fun y => y i) p (x i))) ^ 2)\n\n/-- The proposed upper bound for all computational-basis diagonal qubit states. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n → ∀ p : (Fin n → Bool) → ℝ,\n    ((∀ x, 0 ≤ p x) ∧ ∑ x, p x = 1) →\n    hedemannRawDiagonalCorrelance p ≤ 1 / 2 - 1 / 2 ^ n\n",
+    "state": "preparing",
+    "target_digest": "514c52f15ac0d8a44caba9653dddff8ebd4329277dcff0c36370483bd0a6d9ba"
+  },
+  "target_id": "proposition"
+}

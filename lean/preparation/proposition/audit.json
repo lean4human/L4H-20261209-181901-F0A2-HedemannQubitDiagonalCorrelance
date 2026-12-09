@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "N equal to two is included. The multiparty scope selects N at least two, and entries of the table may be zero.",
+      "clause": "qubit-domain",
+      "conclusion": "The domain delimiters apply to the same universal upper bound, including every table satisfying the probability hypotheses.",
+      "definitions": "Bool encodes a local computational-basis bit and Fin n gives the n positions. A function to the reals assigns one entry per basis vector.",
+      "dependencies": "The correspondence uses the product computational basis and the standard finite index type and Boolean labels in the frozen file.",
+      "hypotheses": "Two or more qubits are allowed, and the subsequent nonnegativity and total mass hypothesis restricts the real tables to density matrices.",
+      "nonvacuity": "A point mass on the constant false string exists for each admissible N and supplies an allowed input.",
+      "quantifiers": "The first binder is universal over natural N and the next is universal over real tables on N-bit strings, with the indicated lower bound on N.",
+      "scope_and_credit": "The target records the qubit restriction of Hedemann’s broader assertion in Section II.C, Eqs. (16)–(18).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero weights and rank-deficient diagonal states remain in the domain, including basis states and two-point mixtures.",
+      "clause": "probability-hypotheses",
+      "conclusion": "The probability conditions are the premise of the bound for each table and have the same implication direction as in the manuscript.",
+      "definitions": "The diagonal entries p(x) are the eigenvalues of the diagonal density matrix, and their sum is its trace.",
+      "dependencies": "The domain equivalence uses only the eigenvalues and trace of a diagonal matrix. The Lean premise is stated directly with a finite sum.",
+      "hypotheses": "Entrywise nonnegativity gives positive semidefiniteness and total mass one gives trace one, specifying exactly the permitted diagonal density matrices.",
+      "nonvacuity": "The table supported on the all-zero and all-one strings with half the mass at each satisfies both probability conditions.",
+      "quantifiers": "The nonnegativity clause quantifies over each basis string of the fixed N, and the finite sum ranges over the same strings.",
+      "scope_and_credit": "This clause expresses the density-matrix conditions on the restricted class of diagonal N-qubit states used in Eq. (16).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If a fiber has zero mass its marginal value is zero. The construction remains defined on all probability tables, including point masses.",
+      "clause": "reduction-product",
+      "conclusion": "The diagonal matrix in the second term of the difference has diagonal entries q(x) given by the product in the manuscript.",
+      "definitions": "The fiber sum is the diagonal entry of the one-qubit partial trace. The indicated product gives the entries of the tensor product of those reduced states.",
+      "dependencies": "Equation (11) and Appendix A describe the product and the partial traces. FunOnFinite.map implements the fiber sum, and the finite product implements their entrywise tensor formula.",
+      "hypotheses": "The construction applies to each admissible joint table with its given nonnegative entries and total mass one.",
+      "nonvacuity": "For a deterministic table the product of its one-qubit marginals is the same deterministic table, so both constructions apply directly.",
+      "quantifiers": "For each coordinate i and bit b the sum runs over every y with that coordinate b. The product is over all n coordinates for each x.",
+      "scope_and_credit": "The manuscript specializes Hedemann’s reduction product to computational-basis diagonal qubit states under Eq. (11).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All zero entries are allowed in the input and the correlance vanishes whenever the joint table equals its product of marginals.",
+      "clause": "raw-correlance",
+      "conclusion": "The frozen definition equals the sum of squared differences and gives the raw quantity of Eq. (10) used in the inequality.",
+      "definitions": "Subtracting the two diagonal matrices gives entries p(x) minus q(x) on the diagonal. Matrix squaring squares each entry on that diagonal.",
+      "dependencies": "The diagonal matrix operations and trace from Mathlib directly encode Eq. (10). Equation (11) determines the second diagonal matrix.",
+      "hypotheses": "The trace identity holds for real tables and is applied to the probability tables specifying diagonal states.",
+      "nonvacuity": "A point mass gives p equal to q, and its raw correlance is defined and equal to zero.",
+      "quantifiers": "For any fixed N and p, the trace is a sum over every bit string x, each contributing once to the sum of squared differences.",
+      "scope_and_credit": "The reviewed quantity is Hedemann’s unnormalized correlance on diagonal states, which Eq. (15) then divides by a separate normalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N equal to two the proposed bound is one quarter. Equality is permitted, as it must be for the balanced candidate.",
+      "clause": "proposed-upper-bound",
+      "conclusion": "The positive challenge is the proposed upper bound. Since the balanced endpoint mixture attains the right side by Eq. (L9), the bound would imply its maximality.",
+      "definitions": "The left side is the raw correlance of Eqs. (10)–(11). The right side is the real number one half minus the reciprocal of two to the power N.",
+      "dependencies": "Equation (L9) evaluates the candidate. Equations (16)–(18) supply the proposed maximum, and Appendix L Step 9 records the gap in its justification.",
+      "hypotheses": "The claim applies with exactly the diagonal qubit and probability hypotheses and includes states with any admissible support.",
+      "nonvacuity": "For every N at least two the two endpoint strings are distinct and the balanced mixture is an admissible state attaining the threshold.",
+      "quantifiers": "This inequality is asserted for every natural N at least two and every probability table on N-bit strings.",
+      "scope_and_credit": "Hedemann proposed the normalization in 2020. TrureTuring’s later result gives the negation via a seven-qubit diagonal witness. The frozen proposition expresses the qubit bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "42d8e72b1357ec2b966041693f05f15c94997409266ebd7b3972db4f62d7c4c3",
+  "repository": "lean4human/L4H-20261209-181901-F0A2-HedemannQubitDiagonalCorrelance",
+  "reviewer_operation": "site-review-TArR_LE16ojxV89dUpcxWDEPBDzq6fmxt5EYAiM-CcM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement specifies the all-qubit domain, probability hypotheses, marginal reduction product, raw trace expression and proposed upper bound. Every clause is anchored in the frozen README and Target.lean. Equations (10)–(11) and Appendix A identify the measure, Eqs. (16)–(18) specify the proposed maximum and Appendix L Eq. (L9) supplies the value attained by the balanced endpoint state. This accounts for maximality on the qubit domain as a universal upper bound. Appendix L Step 9 and Section VIII distinguish that assertion from the evaluation of the candidate.",
+  "source_digest": "30870e0a695983f9c3e2a5d7c80702cf2fcfbfa562d167183d96f013c02ddb25",
+  "target_id": "proposition"
+}
