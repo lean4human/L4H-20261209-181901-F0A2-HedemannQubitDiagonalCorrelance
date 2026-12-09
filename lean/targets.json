@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-181901-F0A2-HedemannQubitDiagonalCorrelance",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a joint probability table $p$ on $\\{0,1\\}^N$, define its one-coordinate marginals and their product by\n$$m_i(b)=\\sum_{y:\\,y_i=b}p(y),\\qquad q(x)=\\prod_{i=1}^N m_i(x_i).$$\nOn these diagonal states, the raw correlance in Eqs. (10)–(11) is\n$$R_N(p)=\\operatorname{tr}\\!\\left[(\\operatorname{diag}(p)-\\operatorname{diag}(q))^2\\right]=\\sum_{x\\in\\{0,1\\}^N}(p(x)-q(x))^2.$$\nDoes every natural $N\\ge 2$ and every such $p$ satisfy\n$$R_N(p)\\le \\frac12-\\frac{1}{2^N}\\,?$$\nThe equal mixture of the all-zero and all-one basis states attains the right-hand side, as calculated in Appendix L, Eq. (L9). The proposed upper bound therefore asks whether this mixture maximizes raw correlance among diagonal $N$-qubit states for every $N\\ge 2$.",
+          "title": "Hedemann’s diagonal correlance normalization for qubit systems",
+          "value": "The actual diagonal maximum is the scale in Eq. (15) that would keep diagonal correlance at most one. It also supplies the threshold for the strong discordance in Eq. (33)."
+        },
+        "zh": {
+          "statement": "对 $\\{0,1\\}^N$ 上的联合概率表 $p$，定义各坐标的边缘分布及其乘积\n$$m_i(b)=\\sum_{y:\\,y_i=b}p(y),\\qquad q(x)=\\prod_{i=1}^N m_i(x_i).$$\n在这些对角态上，式 (10)–(11) 给出的未归一化相关度为\n$$R_N(p)=\\operatorname{tr}\\!\\left[(\\operatorname{diag}(p)-\\operatorname{diag}(q))^2\\right]=\\sum_{x\\in\\{0,1\\}^N}(p(x)-q(x))^2.$$\n是否对每个自然数 $N\\ge 2$ 及每个这样的 $p$ 都有\n$$R_N(p)\\le \\frac12-\\frac{1}{2^N}\\,?$$\n附录 L 的式 (L9) 算出全零与全一基态的等权混合达到右侧。因此，这个上界等价于问该混合是否在每个 $N\\ge 2$ 时都能使所有 $N$ 量子比特对角态中的未归一化相关度达到最大。",
+          "title": "Hedemann 的对角相关度归一化问题（全量子比特情形）",
+          "value": "对角态上的实际最大值决定式 (15) 中保证对角相关度不超过一的归一化尺度，也是式 (33) 中强 discordance 的阈值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Samuel R. Hedemann"
+        ],
+        "locator": "arXiv:2001.03453v2, § II.C, p. 3, Eqs. (16)–(18), restricted to all-qubit systems with at least two modes. Appendix L, Step 9, p. 30, records the proof gap.",
+        "path": "README.md",
+        "prior_credit": "Hedemann proposed the normalization and evaluated the balanced endpoint state in Eq. (L9). The cited TrureTuring theorem refutes the universal bound in the all-qubit case using a diagonal state on seven qubits.",
+        "revision": "381555d8caf90821e58bfc600f4782213d0d6cbb",
+        "sha256": "30870e0a695983f9c3e2a5d7c80702cf2fcfbfa562d167183d96f013c02ddb25"
+      },
+      "state": "preparing",
+      "target_digest": "514c52f15ac0d8a44caba9653dddff8ebd4329277dcff0c36370483bd0a6d9ba"
+    }
+  }
 }
